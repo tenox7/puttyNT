@@ -7,6 +7,23 @@
 
 #include <windows.h>
 #include <winsock.h>     /* WinSock 1.1: all that NT 3.1 and 3.5 have */
+
+/*
+ * The pointer-sized window and class words (GWLP_USERDATA, SetWindowLongPtr
+ * and the rest), which a 64-bit Windows needs for a pointer: the SDKs of
+ * NT 3.x and 4.0 have only the 32-bit ones, which are the same thing there.
+ */
+#ifndef GWLP_USERDATA
+#define GWLP_USERDATA GWL_USERDATA
+#define GWLP_WNDPROC GWL_WNDPROC
+#define DWLP_MSGRESULT DWL_MSGRESULT
+#define GCLP_HICON GCL_HICON
+#define GCLP_HCURSOR GCL_HCURSOR
+#define GetWindowLongPtr GetWindowLong
+#define SetWindowLongPtr SetWindowLong
+#define SetClassLongPtr SetClassLong
+#define LONG_PTR LONG
+#endif
 #include <stdio.h>                     /* for FILENAME_MAX */
 #include <stddef.h>
 

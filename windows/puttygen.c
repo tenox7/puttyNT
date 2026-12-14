@@ -300,9 +300,9 @@ static BOOL CALLBACK PPKParamsProc(HWND hwnd, UINT msg,
 
     if (msg == WM_INITDIALOG) {
         pp = (struct PPKParams *)lParam;
-        SetWindowLong(hwnd, GWL_USERDATA, (LONG)pp);
+        SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)pp);
     } else {
-        pp = (struct PPKParams *)GetWindowLong(hwnd, GWL_USERDATA);
+        pp = (struct PPKParams *)GetWindowLongPtr(hwnd, GWLP_USERDATA);
     }
 
     switch (msg) {
@@ -1505,7 +1505,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
         state->generation_thread_exists = false;
         state->entropy = NULL;
         state->key_exists = false;
-        SetWindowLong(hwnd, GWL_USERDATA, (LONG) state);
+        SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)state);
 #ifdef WIN32S_COMPAT
         /*
          * Win32s: dialog boxes don't reliably support SetMenu(), so
@@ -1785,7 +1785,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
 
         return 1;
       case WM_MOUSEMOVE:
-        state = (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+        state = (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
         if (state->entropy && state->entropy_got < state->entropy_required) {
             ULONG msgtime = GetMessageTime();
             put_uint32(state->entropy, lParam);
@@ -1831,7 +1831,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
           case IDC_KEYSSH2ECDSA:
           case IDC_KEYSSH2EDDSA: {
             state = (struct MainDlgState *)
-                GetWindowLong(hwnd, GWL_USERDATA);
+                GetWindowLongPtr(hwnd, GWLP_USERDATA);
             ui_set_key_type(hwnd, state, LOWORD(wParam));
             break;
           }
@@ -1839,20 +1839,20 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
           case IDC_PRIMEGEN_MAURER_SIMPLE:
           case IDC_PRIMEGEN_MAURER_COMPLEX: {
             state = (struct MainDlgState *)
-                GetWindowLong(hwnd, GWL_USERDATA);
+                GetWindowLongPtr(hwnd, GWLP_USERDATA);
             ui_set_primepolicy(hwnd, state, LOWORD(wParam));
             break;
           }
           case IDC_FPTYPE_SHA256:
           case IDC_FPTYPE_MD5: {
             state = (struct MainDlgState *)
-                GetWindowLong(hwnd, GWL_USERDATA);
+                GetWindowLongPtr(hwnd, GWLP_USERDATA);
             ui_set_fptype(hwnd, state, LOWORD(wParam));
             break;
           }
           case IDC_RSA_STRONG: {
             state = (struct MainDlgState *)
-                GetWindowLong(hwnd, GWL_USERDATA);
+                GetWindowLongPtr(hwnd, GWLP_USERDATA);
             ui_set_rsa_strong(hwnd, state, !state->rsa_strong);
             break;
           }
@@ -1885,7 +1885,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
           case IDC_COMMENTEDIT:
             if (HIWORD(wParam) == EN_CHANGE) {
                 state = (struct MainDlgState *)
-                    GetWindowLong(hwnd, GWL_USERDATA);
+                    GetWindowLongPtr(hwnd, GWLP_USERDATA);
                 if (state->key_exists) {
                     HWND editctl = GetDlgItem(hwnd, IDC_COMMENTEDIT);
                     int len = GetWindowTextLength(editctl);
@@ -1912,7 +1912,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
                 HIWORD(wParam) != BN_DOUBLECLICKED)
                 break;
             state =
-                (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+                (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
             if (!state->generation_thread_exists) {
                 unsigned raw_entropy_required;
                 unsigned char *raw_entropy_buf;
@@ -2046,7 +2046,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
             if (HIWORD(wParam) != BN_CLICKED)
                 break;
             state =
-                (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+                (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
             if (state->key_exists) {
                 char *passphrase, *passphrase2;
                 int type, realtype;
@@ -2165,7 +2165,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
             if (HIWORD(wParam) != BN_CLICKED)
                 break;
             state =
-                (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+                (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
             if (state->key_exists) {
                 Filename *fn = request_file(
                     hwnd, "Save public key as:", NULL, true, NULL, false,
@@ -2216,7 +2216,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
             if (HIWORD(wParam) != BN_CLICKED)
                 break;
             state =
-                (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+                (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
             if (!state->generation_thread_exists) {
                 Filename *fn = request_file(
                     hwnd, "Load private key:", NULL, false, NULL, false,
@@ -2232,7 +2232,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
             if (HIWORD(wParam) != BN_CLICKED)
                 break;
             state =
-                (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+                (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
             if (state->key_exists && !state->generation_thread_exists) {
                 Filename *fn = request_file(
                     hwnd, "Load certificate:", NULL, false, NULL, false,
@@ -2247,7 +2247,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
             if (HIWORD(wParam) != BN_CLICKED)
                 break;
             state =
-                (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+                (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
             if (state->key_exists && !state->generation_thread_exists) {
                 remove_certificate(hwnd, state);
             }
@@ -2257,7 +2257,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
             if (HIWORD(wParam) != BN_CLICKED)
                 break;
             state =
-                (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+                (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
             if (!state->key_exists || !state->ssh2 || !state->ssh2key.key)
                 break;
             if (!ssh_key_alg(state->ssh2key.key)->is_certificate)
@@ -2272,7 +2272,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
         }
         return 0;
       case WM_DONEKEY:
-        state = (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+        state = (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
         state->generation_thread_exists = false;
         state->key_exists = true;
         SendDlgItemMessage(hwnd, IDC_PROGRESS, PROGBAR_SETRANGE, 0,
@@ -2358,7 +2358,7 @@ static BOOL CALLBACK MainDlgProc(HWND hwnd, UINT msg,
         ui_set_state(hwnd, state, 2);
         break;
       case WM_CLOSE:
-        state = (struct MainDlgState *) GetWindowLong(hwnd, GWL_USERDATA);
+        state = (struct MainDlgState *) GetWindowLongPtr(hwnd, GWLP_USERDATA);
         sfree(state);
         EndDialog(hwnd, 1);
         return 0;

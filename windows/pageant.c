@@ -181,7 +181,7 @@ static HWND nonmodal_passphrase_hwnd = NULL;
 static void end_passphrase_dialog(HWND hwnd, int result)
 {
     struct PassphraseProcStruct *p = (struct PassphraseProcStruct *)
-        GetWindowLong(hwnd, GWL_USERDATA);
+        GetWindowLongPtr(hwnd, GWLP_USERDATA);
 
     if (p->modal) {
         EndDialog(hwnd, result);
@@ -198,7 +198,7 @@ static void end_passphrase_dialog(HWND hwnd, int result)
          * previous value of nonmodal_passphrase_hwnd to have already
          * been cleaned up.
          */
-        SetWindowLong(hwnd, GWL_USERDATA, (LONG) NULL);
+        SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)NULL);
         DestroyWindow(hwnd);
         nonmodal_passphrase_hwnd = NULL;
 
@@ -223,10 +223,10 @@ static BOOL CALLBACK PassphraseProc(HWND hwnd, UINT msg,
 
     if (msg == WM_INITDIALOG) {
         p = (struct PassphraseProcStruct *) lParam;
-        SetWindowLong(hwnd, GWL_USERDATA, (LONG) p);
+        SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)p);
     } else {
         p = (struct PassphraseProcStruct *)
-            GetWindowLong(hwnd, GWL_USERDATA);
+            GetWindowLongPtr(hwnd, GWLP_USERDATA);
     }
 
     switch (msg) {

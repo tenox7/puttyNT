@@ -1065,8 +1065,8 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg,
                                 0, 0, 0, 0,
                                 hwnd, (HMENU)IDC_OUTPUT, hinst, NULL);
         /* Subclass output EDIT to suppress mouse clicks */
-        g_output_orig_proc = (WNDPROC)SetWindowLong(
-            g_output, GWL_WNDPROC, (LONG)OutputSubclassProc);
+        g_output_orig_proc = (WNDPROC)SetWindowLongPtr(
+            g_output, GWLP_WNDPROC, (LONG_PTR)OutputSubclassProc);
         /* Input field */
         g_input  = CreateWindow("EDIT", "",
                                 WS_CHILD | WS_VISIBLE | WS_BORDER |
@@ -1074,8 +1074,8 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg,
                                 0, 0, 0, 0,
                                 hwnd, (HMENU)IDC_INPUT, hinst, NULL);
         /* Subclass input EDIT to intercept Tab for completion */
-        g_input_orig_proc = (WNDPROC)SetWindowLong(
-            g_input, GWL_WNDPROC, (LONG)InputSubclassProc);
+        g_input_orig_proc = (WNDPROC)SetWindowLongPtr(
+            g_input, GWLP_WNDPROC, (LONG_PTR)InputSubclassProc);
         /* Send button --ID = IDOK so IsDialogMessage routes Enter here */
         g_send   = CreateWindow("BUTTON", "Send",
                                 WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON,

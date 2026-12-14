@@ -594,7 +594,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         sfree(uappname);
     }
 
-    SetWindowLong(wgs->term_hwnd, GWL_USERDATA, (LONG)wgs);
+    SetWindowLongPtr(wgs->term_hwnd, GWLP_USERDATA, (LONG_PTR)wgs);
 
     /*
      * Initialise the fonts, simultaneously correcting the guesses
@@ -1160,7 +1160,7 @@ static void update_mouse_pointer(WinGuiSeat *wgs)
     }
     {
         HCURSOR cursor = LoadCursor(NULL, curstype);
-        SetClassLong(wgs->term_hwnd, GCL_HCURSOR, (LONG)cursor);
+        SetClassLongPtr(wgs->term_hwnd, GCLP_HCURSOR, (LONG_PTR)cursor);
         SetCursor(cursor); /* force redraw of cursor at current posn */
     }
     if (force_visible != forced_visible) {
@@ -2113,7 +2113,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT message,
 {
     HDC hdc;
     int resize_action;
-    WinGuiSeat *wgs = (WinGuiSeat *)GetWindowLong(hwnd, GWL_USERDATA);
+    WinGuiSeat *wgs = (WinGuiSeat *)GetWindowLongPtr(hwnd, GWLP_USERDATA);
 
     switch (message) {
       case WM_CREATE:

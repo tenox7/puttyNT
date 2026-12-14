@@ -513,8 +513,8 @@ static BOOL GenericMainDlgProc(HWND hwnd, UINT msg, WPARAM wParam,
 
         pds_create_controls(pds, TREE_BASE, IDCX_STDBASE, 3, 3, 235, "");
 
-        SetClassLong(hwnd, GCL_HICON,
-                     (LONG)LoadIcon(hinst, MAKEINTRESOURCE(IDI_CFGICON)));
+        SetClassLongPtr(hwnd, GCLP_HICON,
+                     (LONG_PTR)LoadIcon(hinst, MAKEINTRESOURCE(IDI_CFGICON)));
 
         centre_window(hwnd);
 
@@ -1255,8 +1255,8 @@ static BOOL CAConfigProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam,
       case WM_INITDIALOG:
         pds_initdialog_start(pds, hwnd);
 
-        SetClassLong(hwnd, GCL_HICON,
-                     (LONG)LoadIcon(hinst, MAKEINTRESOURCE(IDI_CFGICON)));
+        SetClassLongPtr(hwnd, GCLP_HICON,
+                     (LONG_PTR)LoadIcon(hinst, MAKEINTRESOURCE(IDI_CFGICON)));
 
         centre_window(hwnd);
 

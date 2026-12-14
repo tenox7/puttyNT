@@ -36,7 +36,7 @@ static inline struct ShinyDialogBoxState *ShinyDialogGetState(HWND hwnd)
 {
     if (sdb_tempstate)
         return sdb_tempstate;
-    return (struct ShinyDialogBoxState *)GetWindowLong(hwnd, DLGWINDOWEXTRA);
+    return (struct ShinyDialogBoxState *)GetWindowLongPtr(hwnd, DLGWINDOWEXTRA);
 }
 
 static BOOL CALLBACK ShinyRealDlgProc(HWND hwnd, UINT msg,
@@ -70,7 +70,7 @@ int ShinyDialogBox(HINSTANCE hinst, LPCTSTR tmpl, const char *winclass,
     wc.style = CS_DBLCLKS | CS_SAVEBITS | CS_BYTEALIGNWINDOW;
     wc.lpfnWndProc = DefDlgProc;
     wc.cbClsExtra = 0;
-    wc.cbWndExtra = DLGWINDOWEXTRA + sizeof(LONG);
+    wc.cbWndExtra = DLGWINDOWEXTRA + sizeof(LONG_PTR);
     wc.hInstance = hinst;
     wc.hIcon = NULL;
     wc.hCursor = LoadCursor(NULL, IDC_ARROW);
@@ -89,7 +89,7 @@ int ShinyDialogBox(HINSTANCE hinst, LPCTSTR tmpl, const char *winclass,
         sdb_tempstate = NULL;
         return 0;
     }
-    SetWindowLong(hwnd, DLGWINDOWEXTRA, (LONG)state);
+    SetWindowLongPtr(hwnd, DLGWINDOWEXTRA, (LONG_PTR)state);
     sdb_tempstate = NULL;
 
     while ((gm = GetMessage(&msg, NULL, 0, 0)) > 0) {
